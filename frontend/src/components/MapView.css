@@ -1,0 +1,190 @@
+.map-page {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-view {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.map-container-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  padding: 72px 32px 32px;
+  justify-content: flex-end;
+}
+
+/* ─── Route Sidebar ─── */
+.route-sidebar {
+  width: 420px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: calc(100vh - 104px);
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Mode Tabs ─── */
+.mode-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow: hidden;
+}
+.mode-tab {
+  flex: 1;
+  padding: 14px 6px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.mode-tab:hover { color: var(--text-secondary); background: rgba(255,255,255,0.03); }
+.mode-tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(255,255,255,0.05); }
+
+/* ─── Route Details Panel ─── */
+.route-details { padding: 28px; flex: 1; }
+
+.mode-title {
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ─── Stats Grid ─── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.stat-item {
+  background: var(--bg-input);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  transition: background 0.2s;
+}
+.stat-item:hover { background: rgba(255,255,255,0.06); }
+.stat-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { display: block; font-size: 20px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.5px; }
+
+.stat-value.risk-low { color: var(--color-safety); }
+.stat-value.risk-medium { color: var(--color-eco); }
+.stat-value.risk-high { color: var(--color-emergency); }
+
+/* ─── Charging Stops ─── */
+.charging-stops {
+  margin: 24px 0;
+  padding: 20px;
+  background: var(--bg-input);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+.charging-stops h4 { margin: 0 0 16px; font-size: 13px; font-weight: 700; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.stop-item {
+  background: rgba(0,0,0,0.2);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 12px;
+  border-left: 3px solid var(--accent);
+  transition: all 0.2s;
+}
+.stop-item:hover { transform: translateX(4px); }
+.stop-item:last-child { margin-bottom: 0; }
+
+.stop-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.stop-number {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent);
+  color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.stop-name { flex: 1; font-weight: 700; color: var(--text-primary); font-size: 14px; }
+.stop-details { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+.stop-detail { font-size: 13px; color: var(--text-secondary); }
+.stop-reason { margin-top: 8px; font-size: 12px; color: var(--accent); font-style: italic; }
+
+/* ─── Route Reason ─── */
+.route-reason {
+  background: var(--bg-input);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  margin: 24px 0;
+  border: 1px solid var(--border-subtle);
+}
+.route-reason strong { display: block; margin-bottom: 8px; color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.route-reason p { margin: 0; color: var(--text-primary); font-size: 13px; line-height: 1.6; }
+
+/* ─── Comparison Panel ─── */
+.comparison-panel {
+  margin: 24px 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.comparison-panel h4 {
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.comparison-table th,
+.comparison-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.comparison-table th { color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.comparison-table td { color: var(--text-primary); font-weight: 600; }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-table .mode-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .map-container-wrapper { padding: 16px; align-items: flex-end; }
+  .route-sidebar { width: 100%; max-height: 50vh; border-radius: var(--radius-lg); }
+}

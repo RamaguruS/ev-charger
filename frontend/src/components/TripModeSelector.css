@@ -1,0 +1,84 @@
+.trip-mode-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mode-selector-header h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.mode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mode-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  outline: none;
+  font-family: inherit;
+}
+.mode-item:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: var(--border-medium);
+  transform: translateX(4px);
+}
+.mode-item.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 4px 16px var(--accent-glow);
+}
+
+/* Mode-specific active colors */
+.mode-item[data-mode="fastest"].active { border-color: var(--color-fastest); box-shadow: 0 0 0 1px var(--color-fastest), 0 4px 16px var(--color-fastest-glow); }
+.mode-item[data-mode="safety"].active  { border-color: var(--color-safety); box-shadow: 0 0 0 1px var(--color-safety), 0 4px 16px var(--color-safety-glow); }
+.mode-item[data-mode="eco"].active     { border-color: var(--color-eco); box-shadow: 0 0 0 1px var(--color-eco), 0 4px 16px var(--color-eco-glow); }
+.mode-item[data-mode="emergency"].active { border-color: var(--color-emergency); box-shadow: 0 0 0 1px var(--color-emergency), 0 4px 16px var(--color-emergency-glow); }
+.mode-item[data-mode="infrastructure"].active { border-color: var(--color-infra); box-shadow: 0 0 0 1px var(--color-infra), 0 4px 16px var(--color-infra-glow); }
+
+.mode-icon {
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s;
+}
+.mode-item.active .mode-icon {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.mode-info { flex: 1; }
+.mode-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+.mode-description {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.mode-item.active .mode-name { color: #fff; }
+.mode-item.active .mode-description { color: var(--text-secondary); }
